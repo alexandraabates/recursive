@@ -1,0 +1,284 @@
+/* 2027 redesign. Everything is scoped under .r27 so the gated /schedule and /location pages
+   keep their own styling. */
+
+.r27 {
+  /* Type roles, using the site's original families: Cy (Adobe Fonts) for display,
+     Montserrat for small caps labels, DM Sans for reading text. */
+  --f-display: 'Cy', sans-serif;
+  --f-label: 'Montserrat', sans-serif;
+  --f-body: 'DM Sans', sans-serif;
+  --w-display: 300;
+  /* TODO(human): pick the nav + button font. Cy matches the 2026 site; Montserrat matches
+     the canvas design. Set --f-ui (and --w-ui, its weight) to your choice. */
+  --f-ui: 'Cy', sans-serif;
+  --w-ui: 600;
+
+  /* Text colours, "white-softgold" on the design canvas's text colour sheet: headings in
+     --white, reading text in --text, dates, labels and names in --gold. --cream is for the
+     spiral and other drawn shapes. */
+  --white: #faf8f3;
+  --text: #e3ded4;
+  --gold: #cbb076;
+  --cream: #f1e6c8;
+  --line: rgba(241, 230, 200, .14);
+  --bg: #070403;
+  /* The header rises in at 2.25s × --k: .46 brings it in just after the landing's text, which
+     runs on the landing's own --k (.r27 .pg). */
+  --k: .46;
+  /* Sizes follow the window, as if the page were zoomed to fit it. Every size is a number of --u,
+     which is 1px in a 1710×970 window: the window in the screenshots the site's sizes were
+     approved from (2026-12-10). In other windows it grows or shrinks with the window's width or
+     height, whichever has changed more, so the landing keeps its look; it stays between .8px
+     and 1.25px so text stays readable on small laptops and doesn't get huge on big monitors.
+     Hairlines stay 1px. Phones keep their own sizes (--u is 1px in the phone block below). */
+  --u: clamp(.8px, min(100vw / 1710, 100vh / 970), 1.25px);
+
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--f-body);
+  min-height: 100vh;
+  /* Cy's contextual alternates swap some 0s, 8s and p's for square glyphs, which read as
+     missing characters in dates and copy. Turning them off keeps Cy's normal letterforms. */
+  font-feature-settings: "calt" 0;
+}
+.r27 a { color: var(--gold); }
+.r27 a:hover { color: var(--white); }
+html:has(.r27) { scroll-behavior: smooth; }
+
+.r27 .wrap { max-width: calc(1200 * var(--u)); margin: 0 auto; padding: 0 calc(40 * var(--u)); position: relative; }
+.r27 section[id] { scroll-margin-top: calc(72 * var(--u)); }
+
+/* Buttons */
+.r27 .btn {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font-family: var(--f-ui); font-weight: var(--w-ui); letter-spacing: .02em;
+  background: #e3cfa3; color: #1c0e06; border: calc(2 * var(--u)) solid #e3cfa3;
+  transition: background .2s, color .2s;
+}
+.r27 .btn:hover { background: var(--cream); color: #1c0e06; }
+
+/* Entrance animations */
+.r27 .rs { animation: r27-rise calc(.7s * var(--k)) cubic-bezier(.2,.8,.2,1) both; }
+.r27 .ti { animation: r27-snap calc(.9s * var(--k)) cubic-bezier(.2,.8,.2,1) both; }
+@keyframes r27-rise { from { opacity: 0; transform: translateY(calc(18 * var(--u))); } to { opacity: 1; transform: none; } }
+@keyframes r27-snap { from { opacity: 0; letter-spacing: .4em; filter: blur(calc(10 * var(--u))); } to { opacity: 1; letter-spacing: -.01em; filter: blur(0); } }
+
+/* ── Header ─────────────────────────────────────────────── */
+/* Zero-height sticky bar: it floats over the landing, then tightens, gains a dark blurred
+   backing and shows the dates as you scroll past the landing. */
+.r27 .hdr { position: sticky; top: 0; z-index: 20; height: 0; }
+.r27 .hdr-in { position: relative; z-index: 1; }
+.r27 .hdr--intro .hdr-in { animation: r27-rise calc(.7s * var(--k)) cubic-bezier(.2,.8,.2,1) calc(2.25s * var(--k)) both; }
+.r27 .hdr-bg {
+  position: absolute; inset: 0; background: rgba(7,4,3,.82);
+  backdrop-filter: blur(calc(12 * var(--u))); -webkit-backdrop-filter: blur(calc(12 * var(--u))); border-bottom: 1px solid var(--line);
+}
+.r27 .hdr-row {
+  position: relative; padding: calc(14 * var(--u)) calc(40 * var(--u)); display: flex; gap: calc(16 * var(--u));
+  justify-content: space-between; align-items: center;
+}
+.r27 .hdr-home { display: flex; align-items: center; gap: calc(12 * var(--u)); text-decoration: none; color: var(--white); }
+.r27 .hdr-wm { font-family: var(--f-display); font-weight: 400; font-size: calc(24 * var(--u)); letter-spacing: .01em; }
+.r27 .hdr-date {
+  display: block; overflow: hidden; white-space: nowrap; max-width: calc(360 * var(--u));
+  font-family: var(--f-label); font-size: calc(12 * var(--u)); font-weight: 600; letter-spacing: .08em; color: var(--gold);
+  padding-left: calc(12 * var(--u)); border-left: 1px solid var(--line);
+  /* Flex centring lines the date's capitals up with the wordmark's capital R, which reads as too
+     high because the rest of "Recursive" is lowercase; 3px down centres it on those letters. */
+  position: relative; top: calc(3 * var(--u));
+}
+.r27 .hdr-nav { display: flex; align-items: center; gap: calc(36 * var(--u)); }
+.r27 .hdr-nav a, .r27 .hdr-menu a {
+  font-family: var(--f-ui); font-weight: var(--w-ui); font-size: calc(15 * var(--u)); letter-spacing: .05em; text-decoration: none;
+}
+.r27 .hdr-nav .btn { padding: calc(10 * var(--u)) calc(18 * var(--u)); color: #1c0e06; }
+.r27 .hdr-burger { display: none; }
+
+/* --p (set by Header.jsx) goes 0 → 1 while the landing scrolls up under the header. The backing
+   fades from clear to solid, so by the end nothing shows through; the bar tightens, the dates
+   appear and the logo settles over the same distance. */
+.r27 .hdr { --p: 0; --q: clamp(0, calc(var(--p) * 2 - 1), 1); }
+.r27 .hdr-bg { opacity: var(--p); background: var(--bg); }
+.r27 .hdr-row { padding-top: calc(26 * var(--u) - 12 * var(--u) * var(--p)); padding-bottom: calc(26 * var(--u) - 12 * var(--u) * var(--p)); }
+.r27 .hdr-date { opacity: var(--q); max-width: calc(360 * var(--u) * var(--q)); padding-left: calc(12 * var(--u) * var(--q)); border-left-color: rgba(241,230,200, calc(.14 * var(--q))); transform: translateX(calc(-10 * var(--u) * (1 - var(--q)))); }
+.r27 .hdr-logo { transform: rotate(calc(-14deg * (1 - var(--p)))) scale(calc(1 + .08 * (1 - var(--p)))); }
+
+/* ── Landing ────────────────────────────────────────────── */
+.r27 .pg {
+  /* Fills the window at any height (it used to stop at 900px, which left a gap under it in tall
+     windows). The minimum keeps room for the text in very short windows. */
+  position: relative; height: 100vh; min-height: calc(760 * var(--u)); overflow: hidden;
+  background: linear-gradient(180deg, #3d1c0b 0%, #1c0e06 42%, #070403 100%);
+  /* Spiral settings, read by LandingStage.jsx. The design's values: the outer square is
+     --size-h of the landing's height or --size-w of its width (whichever is smaller), centred
+     at --cy of the height; --twa, --rEnd, --rotEnd as in the design; --dl, how long the drift
+     takes per square, is its "fast" setting. */
+  --size-h: .76; --size-w: .64; --cy: .51;
+  --twa: 2.5; --rEnd: .87; --rotEnd: 8;
+  --dl: .9s;
+  /* The intro is much shorter than the design's "fast" one, as asked for on the site: --k scales
+     the intro and hero-text timings (design .65) and the zoom travels --rush squares (design 26).
+     Keep --rush at 40 × --k: the zoom then moves at the design's speed, only for less time (it
+     ends at 0.78s, the text is in by 0.96s). A faster zoom flickers. */
+  --k: .3; --rush: 12;
+  /* Changes to the design asked for after seeing it on the site: inner squares fade out
+     between these depths (squares inside the outermost one), lines thinner than --min-line
+     device pixels are drawn that wide but fainter, and the twist that rocks the inner squares
+     side to side comes to rest --twist-settle seconds after the intro (0 keeps it rocking).
+     After the intro the drift turns round over --drift-turn seconds and runs at --drift squares
+     per --dl: -1 shrinks the squares into the centre, 0 stops, 1 grows them outward (design). */
+  --fade-from: 3; --fade-to: 24; --min-line: 1; --twist-settle: 2;
+  --drift: -1; --drift-turn: 1.5;
+  /* The intro, as in draft C on the design canvas: "build" starts with one full-size square of
+     the settled spiral, which drifts inward while a new square fades in outside it, until the
+     spiral is full (26 squares). --build-speed is how fast it starts, as a share of the drift's
+     pace (one square every --dl), and the speed changes until the spiral is full, when it is the
+     drift's pace: --build-curve "out" changes it quickly at first and then levels off, "even" at
+     a steady rate. .342 with "out" starts slow and speeds up: the squares take about 2.3s, 1.9s,
+     1.7s, 1.5s, 1.4s… and the spiral is full at 30s ("even" with .37 was 2.3s, 2.1s, 1.9s…,
+     full at 34s). 1 keeps the drift's pace from the start (full at 23.4s); 2 or 4 start fast
+     and slow down.
+     "zoom" brings back the earlier full-screen zoom in; --rush, --twa, --twist-settle, --drift
+     and --drift-turn only apply to it. The hero text and header keep their timings either way
+     (--k). */
+  --intro: build; --build-speed: .342; --build-curve: out;
+}
+.r27 .stage {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+  animation: r27-fade calc(.3s * var(--k)) ease both;
+}
+@keyframes r27-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.r27 .hero-id { position: absolute; left: calc(40 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; }
+.r27 .hero-id h1 {
+  margin: 0; font-family: var(--f-display); font-weight: var(--w-display); font-size: calc(76 * var(--u)); line-height: 1;
+  white-space: nowrap; color: var(--white);
+}
+.r27 .hero-meta { margin: calc(16 * var(--u)) 0 0; font-family: var(--f-label); font-weight: 500; font-size: calc(18 * var(--u)); line-height: 1.45; letter-spacing: .03em; color: var(--gold); }
+.r27 .hero-by { margin: calc(16 * var(--u)) 0 0; font-family: var(--f-display); font-weight: 400; font-size: calc(20 * var(--u)); letter-spacing: .01em; color: var(--gold); }
+.r27 .hero-cta { position: absolute; right: calc(40 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-direction: column; align-items: flex-end; gap: calc(12 * var(--u)); }
+.r27 .hero-cta .btn { padding: calc(14 * var(--u)) calc(46 * var(--u)); font-size: calc(20 * var(--u)); }
+
+/* ── Sections ───────────────────────────────────────────── */
+.r27 .spin { animation: r27-spin 200s linear infinite; }
+.r27 .spin-r { animation: r27-spin 160s linear infinite reverse; }
+@keyframes r27-spin { to { transform: rotate(360deg); } }
+.r27 .deco { position: absolute; pointer-events: none; }
+
+.r27 h2 { margin: 0; font-family: var(--f-display); font-weight: var(--w-display); color: var(--white); }
+.r27 .about { position: relative; overflow: hidden; padding: calc(112 * var(--u)) 0 calc(64 * var(--u)); }
+/* The mission statement is set in the reading font (DM Sans), not the display font, at the
+   display size and its light weight. */
+.r27 .mission {
+  margin-bottom: calc(48 * var(--u)); max-width: calc(900 * var(--u)); font-family: var(--f-body); font-weight: 300;
+  font-size: calc(40 * var(--u)); line-height: 1.25; letter-spacing: -.005em;
+}
+.r27 .body { margin: 0 0 calc(20 * var(--u)); max-width: calc(760 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.7; color: var(--text); }
+/* No top margin: the 20px under the last .body paragraph sets the gap, so it matches the gap
+   between the .body paragraphs themselves. */
+.r27 .lead { margin: 0 0 calc(8 * var(--u)); max-width: calc(760 * var(--u)); font-size: calc(18 * var(--u)); line-height: 1.7; color: var(--white); }
+.r27 .topics {
+  margin: 0; padding: 0; list-style: none; display: grid; column-gap: calc(64 * var(--u));
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(440 * var(--u)), 100%), 1fr));
+}
+.r27 .topics li { display: flex; align-items: center; gap: calc(18 * var(--u)); padding: calc(22 * var(--u)) 0; }
+.r27 .topics span { font-family: var(--f-body); font-weight: 400; font-size: calc(20 * var(--u)); line-height: 1.4; }
+.r27 .facts { margin-top: calc(72 * var(--u)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(32 * var(--u)) calc(48 * var(--u)); }
+.r27 .facts div { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.r27 .facts dt { font-family: var(--f-label); font-weight: 600; font-size: calc(11 * var(--u)); letter-spacing: .16em; color: var(--gold); }
+.r27 .facts dd { margin: 0; font-family: var(--f-body); font-weight: 400; font-size: calc(22 * var(--u)); line-height: 1.2; white-space: nowrap; }
+
+.r27 .speakers { padding: calc(72 * var(--u)) 0 calc(96 * var(--u)); }
+.r27 .speakers h2 { margin-bottom: calc(48 * var(--u)); font-size: calc(52 * var(--u)); line-height: 1.1; }
+.r27 .spk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(150 * var(--u)), 1fr)); gap: calc(36 * var(--u)) calc(24 * var(--u)); }
+.r27 .spk { margin: 0; display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
+.r27 .spk-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #1a0f08; }
+.r27 .spk-img img { position: absolute; max-width: none; display: block; filter: grayscale(100%) sepia(20%); }
+.r27 .spk figcaption { display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+.r27 .spk-name { font-family: var(--f-body); font-weight: 400; font-size: calc(17 * var(--u)); line-height: 1.25; }
+/* 10.5px with .06em tracking (the design has 11px, .12em) so the longest organisation,
+   UK AI Security Institute, fits on one line in a 167px column. */
+.r27 .spk-org { font-family: var(--f-label); font-weight: 600; font-size: calc(10.5 * var(--u)); line-height: 1.4; letter-spacing: .06em; color: var(--gold); text-transform: uppercase; }
+
+.r27 .faq { position: relative; overflow: hidden; padding: calc(88 * var(--u)) 0 calc(96 * var(--u)); }
+.r27 .faq-cols { display: flex; flex-wrap: wrap; gap: calc(56 * var(--u)); }
+.r27 .faq-title { flex: 1 1 calc(280 * var(--u)); max-width: calc(380 * var(--u)); }
+.r27 .faq-title h2 { font-size: calc(52 * var(--u)); line-height: 1.1; }
+.r27 .faq-list { flex: 999 1 calc(520 * var(--u)); min-width: 0; position: relative; z-index: 1; border-top: 1px solid var(--line); }
+.r27 .faq-item { border-bottom: 1px solid var(--line); }
+.r27 .faq-q {
+  width: 100%; min-height: calc(64 * var(--u)); padding: calc(20 * var(--u)) 0; background: transparent; border: 0; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: calc(24 * var(--u)); text-align: left;
+  font-family: var(--f-label); font-weight: 500; font-size: calc(17 * var(--u)); color: var(--white);
+  text-shadow: 0 0 calc(10 * var(--u)) var(--bg), 0 0 calc(3 * var(--u)) var(--bg);
+}
+.r27 .faq-icon { display: flex; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.r27 .faq-a { margin: 0; padding: 0 calc(48 * var(--u)) calc(24 * var(--u)) 0; font-size: calc(16 * var(--u)); line-height: 1.7; color: var(--text); }
+.r27 .faq-a a, .r27 .faq-contact a { color: var(--white); text-decoration: underline; text-underline-offset: calc(3 * var(--u)); }
+.r27 .faq-contact { margin: calc(28 * var(--u)) 0 0; font-size: calc(15 * var(--u)); line-height: 1.7; color: var(--text); }
+
+/* ── Phones and small tablets ───────────────────────────── */
+@media (max-width: 768px) {
+  /* Phones and small tablets don't follow the window: their sizes are the ones set here, and
+     everything else keeps the desktop sizes at 1px a unit. */
+  .r27 { --u: 1px; }
+  .r27 .wrap { padding: 0 24px; }
+  .r27 .hdr-row { padding: 14px 24px; }
+  .r27 .hdr-date, .r27 .hdr-nav { display: none; }
+  .r27 .hdr-burger {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    background: none; border: 0; padding: 8px; cursor: pointer; z-index: 2;
+  }
+  .r27 .hdr-burger span { display: block; width: 22px; height: 1.5px; background: var(--cream); }
+  .r27 .hdr-burger span:last-child { width: 14px; }
+  .r27 .hdr-x { color: var(--cream); font-size: 20px; line-height: 1; font-weight: 400; }
+  .r27 .hdr-menu {
+    position: fixed; inset: 0; z-index: 0; background: #0a0502;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+  }
+  .r27 .hdr-menu a { font-size: 18px; }
+  .r27 .hdr-menu .btn { padding: 14px 36px; color: #1c0e06; }
+
+  .r27 .pg { min-height: 640px; --size-h: .6; --size-w: .88; --cy: .38; }
+  .r27 .hero-id { left: 24px; bottom: 150px; }
+  .r27 .hero-id h1 { font-size: 56px; }
+  .r27 .hero-meta { font-size: 15px; }
+  .r27 .hero-by { font-size: 16px; }
+  .r27 .hero-cta { left: 24px; right: 24px; bottom: 32px; align-items: stretch; text-align: center; }
+  .r27 .hero-cta .btn { padding: 12px 24px; font-size: 18px; }
+
+  .r27 .deco { display: none; }
+  .r27 .about { padding: 80px 0 48px; }
+  .r27 .mission { font-size: 28px; }
+  .r27 .body, .r27 .lead { font-size: 16px; }
+  .r27 .topics span { font-size: 17px; }
+  .r27 .facts { justify-content: flex-start; }
+  .r27 .speakers h2, .r27 .faq-title h2 { font-size: 38px; }
+  .r27 .spk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Phone columns are narrower still: this keeps UK AI Security Institute on one line on
+     phones 375px wide and up. */
+  .r27 .spk-org { font-size: 10px; letter-spacing: .04em; }
+  .r27 .faq-a { padding-right: 0; }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────
+   Applies when the visitor has asked their system for less motion. Chrome, Edge, Safari and
+   Firefox (desktop and mobile) all read this from the OS: macOS/iOS "Reduce motion",
+   Windows "Animation effects" off, Android "Remove animations". It updates live if the
+   setting changes while the page is open. Nothing moves; everything still appears. */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.r27) { scroll-behavior: auto; }
+  /* Landing: no fade-in; LandingStage.jsx draws the settled spiral (end of the intro), still. */
+  .r27 .stage { animation: none; }
+  /* Text and header appear at once instead of rising or un-blurring in. */
+  .r27 .rs, .r27 .ti, .r27 .hdr--intro .hdr-in { animation: none; }
+  /* Section spirals stand still. */
+  .r27 .spin, .r27 .spin-r { animation: none; }
+  /* Header: the backing and dates still fade in with scroll (a fade isn't movement), but the
+     bar doesn't resize, the dates don't slide and the logo doesn't turn. */
+  .r27 .hdr-row { padding-top: calc(14 * var(--u)); padding-bottom: calc(14 * var(--u)); }
+  .r27 .hdr-date { transform: none; max-width: calc(360 * var(--u)); padding-left: calc(12 * var(--u)); }
+  .r27 .hdr-logo { transform: none; }
+  /* FAQ icon switches instead of turning. */
+  .r27 .faq-icon { transition: none; }
+}

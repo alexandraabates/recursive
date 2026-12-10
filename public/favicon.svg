@@ -1,21 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <rect width="100" height="100" fill="#120a04"/>
-  <g transform="translate(50,50) rotate(-6)">
-    <rect x="-45" y="-45" width="90" height="90" fill="none" stroke="rgba(255,238,200,0.92)" stroke-width="2.5"/>
-    <g transform="rotate(12) scale(0.62)">
-      <rect x="-45" y="-45" width="90" height="90" fill="none" stroke="rgba(255,238,200,0.92)" stroke-width="2.5"/>
-      <g transform="rotate(12) scale(0.62)">
-        <rect x="-45" y="-45" width="90" height="90" fill="none" stroke="rgba(255,238,200,0.92)" stroke-width="2.5"/>
-        <g transform="rotate(12) scale(0.62)">
-          <rect x="-45" y="-45" width="90" height="90" fill="none" stroke="rgba(255,238,200,0.92)" stroke-width="2.5"/>
-          <g transform="rotate(12) scale(0.62)">
-            <rect x="-45" y="-45" width="90" height="90" fill="none" stroke="rgba(255,238,200,0.92)" stroke-width="2.5"/>
-            <g transform="rotate(12) scale(0.62)">
-              <rect x="-45" y="-45" width="90" height="90" fill="none" stroke="rgba(255,238,200,0.92)" stroke-width="2.5"/>
-            </g>
-          </g>
-        </g>
-      </g>
-    </g>
-  </g>
+  <g fill="none" stroke="rgba(255,238,200,0.92)"><rect x="6.00" y="6.00" width="88.00" height="88.00" transform="rotate(-8 50 50)" stroke-width="3.2"/><rect x="15.68" y="15.68" width="68.64" height="68.64" transform="rotate(3 50 50)" stroke-width="2.9"/><rect x="23.23" y="23.23" width="53.54" height="53.54" transform="rotate(14 50 50)" stroke-width="2.6"/><rect x="29.12" y="29.12" width="41.76" height="41.76" transform="rotate(25 50 50)" stroke-width="2.3"/><rect x="33.71" y="33.71" width="32.57" height="32.57" transform="rotate(36 50 50)" stroke-width="2.0"/><rect x="37.30" y="37.30" width="25.41" height="25.41" transform="rotate(47 50 50)" stroke-width="1.7"/><rect x="40.09" y="40.09" width="19.82" height="19.82" transform="rotate(58 50 50)" stroke-width="1.4"/></g>
 </svg>
