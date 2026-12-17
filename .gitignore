@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Speaker passcodes and emails for scripts/lock-speaker-links.mjs. Never commit.
+speaker-links.json
