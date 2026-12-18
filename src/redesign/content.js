@@ -2,6 +2,9 @@
 
 export const NOTIFY_URL = "https://airtable.com/appAdn7sm07hA4e5t/pag2Tlzd2cYcEdh37/form";
 export const RECOMMEND_URL = "https://airtable.com/appAdn7sm07hA4e5t/pagk24NINmGiDrbXc/form";
+// Each speaker's prefilled registration link, locked under their own passcode. Opened at
+// /speaker-registration. Written by scripts/lock-speaker-links.mjs; don't edit by hand.
+export const SPEAKER_FORM_LOCKED = "b80yCi2x_RcKRTG66efvGw.vDBGMl_1Q42HuZW0CLPu0pRntO0csoBMpgDVAkX7RJ3DRAtpmSOHTgPQ5QZq1v2CRilpFT1_CNPi_T5cRd60vv83Ow57usK5SXsxtyFcrQFqvPlStcTbqVAid-r5M4GK7TBWQBXxbaxIyMBaltVTnNmcVjcg5hmBye2qeQTglVSSz2OMQ-zRsoAFmaP5i4SI8MmkzAoClQdNECL0OYMWcUUoKtGWvlLD8ofes3dfxP1z6EdCvzHB6nukxEVy";
 export const CONTACT_EMAIL = "recursive@constellation.org";
 
 export const EVENT = {

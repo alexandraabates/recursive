@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./redesign/Header.jsx";
 import Home from "./redesign/Home.jsx";
+import SpeakerRegistration, { SpeakerLinkRoute } from "./redesign/SpeakerRegistration.jsx";
 import "./redesign/redesign.css";
 
 const FONT = "'Montserrat', sans-serif";
@@ -175,6 +176,8 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/schedule" element={<SchedulePage />} />
               <Route path="/location" element={<LocationPage />} />
+              <Route path="/speaker-registration" element={<SpeakerRegistration />} />
+              <Route path="*" element={<SpeakerLinkRoute />} />
             </Routes>
           </Shell>
         } />
