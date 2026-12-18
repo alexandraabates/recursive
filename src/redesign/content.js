@@ -2,7 +2,7 @@
 
 export const NOTIFY_URL = "https://airtable.com/appAdn7sm07hA4e5t/pag2Tlzd2cYcEdh37/form";
 export const RECOMMEND_URL = "https://airtable.com/appAdn7sm07hA4e5t/pagk24NINmGiDrbXc/form";
-export const CONTACT_EMAIL = "afitab.iyigun@constellation.org";
+export const CONTACT_EMAIL = "recursive@constellation.org";
 
 export const EVENT = {
   dates: "FEB 26–28, 2027",
